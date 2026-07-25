@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Marcelo Ponciano - Cientista da Computação & Engenheiro</title>
+    <title>Marcelo Ponciano - Cientista da Computação</title>
     <link
         href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600&family=JetBrains+Mono:wght@400;600&display=swap"
         rel="stylesheet">
@@ -128,8 +128,43 @@
             font-size: clamp(1.2rem, 2vw, 1.5rem);
             color: var(--text-secondary);
             font-weight: 300;
+            margin-bottom: 0.6rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .subtitle-secondary {
+            font-size: clamp(0.9rem, 1.3vw, 1.05rem);
+            color: var(--accent-light);
+            font-weight: 400;
             margin-bottom: 2rem;
             font-family: 'JetBrains Mono', monospace;
+            letter-spacing: 0.02em;
+        }
+
+        .download-cv {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-top: 2.5rem;
+            padding: 0.9rem 1.8rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-primary);
+            text-decoration: none;
+            border: 1px solid var(--accent-gray);
+            border-radius: 4px;
+            transition: all 0.3s;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards;
+            animation-delay: 0.8s;
+        }
+
+        .download-cv:hover {
+            background: rgba(136, 136, 136, 0.12);
+            border-color: var(--accent-light);
+            transform: translateY(-2px);
         }
 
         .bio {
@@ -162,6 +197,33 @@
             animation-delay: 0.6s;
         }
 
+        .stat-logo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 46px;
+            padding: 8px 16px;
+            margin-bottom: 1rem;
+            background: #fafaf7;
+            border-radius: 8px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .stat-item:hover .stat-logo {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.5);
+        }
+
+        .stat-logo img {
+            height: 100%;
+            width: auto;
+            max-width: 140px;
+            object-fit: contain;
+            display: block;
+        }
+
         .stat-value {
             font-size: 2.5rem;
             font-weight: 600;
@@ -174,6 +236,90 @@
             color: var(--accent-light);
             text-transform: uppercase;
             letter-spacing: 0.1em;
+        }
+
+        /* Education Section */
+        .education-section {
+            padding: 4rem 0;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards;
+            animation-delay: 1.5s;
+            transform: translateY(30px);
+        }
+
+        .education-grid {
+            display: grid;
+            gap: 0.5rem;
+            margin-top: 3rem;
+        }
+
+        .education-item {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            padding: 1.8rem 0;
+            border-top: 1px solid var(--border-color);
+            transition: padding-left 0.3s;
+        }
+
+        .education-item:hover {
+            padding-left: 0.5rem;
+        }
+
+        .education-logo {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 52px;
+            padding: 8px 16px;
+            background: #fafaf7;
+            border-radius: 8px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .education-logo img {
+            height: 100%;
+            width: auto;
+            max-width: 130px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .education-content {
+            flex: 1;
+        }
+
+        .education-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.3rem;
+        }
+
+        .education-title {
+            font-size: 1.4rem;
+            font-weight: 400;
+            color: var(--text-primary);
+        }
+
+        .education-period {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--accent-light);
+            white-space: nowrap;
+        }
+
+        .education-institution {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        .education-item.in-progress .education-period {
+            color: var(--text-primary);
         }
 
         /* Skills Section */
@@ -535,6 +681,12 @@
                 flex-direction: column;
                 gap: 0.5rem;
             }
+
+            .education-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
         }
 
         /* Scroll animations */
@@ -563,7 +715,8 @@
             <div class="header-content">
                 <div class="header-text">
                     <h1>Marcelo Henrique<br>da Cunha Ponciano</h1>
-                    <p class="subtitle">Cientista da Computação & Cientista de Dados</p>
+                    <p class="subtitle">Cientista da Computação</p>
+                    <p class="subtitle-secondary">cursando Engenharia da Computação — Univesp</p>
                     <p class="bio">
                         Cientista da Computação formado e estudante de Engenharia da Computação com experiência em
                         pesquisa em Inteligência Artificial.
@@ -572,18 +725,22 @@
                     </p>
                     <div class="stats">
                         <div class="stat-item">
+                            <div class="stat-logo"><img src="images/cambridge-badge.png" alt="University of Cambridge"></div>
                             <div class="stat-value">C1</div>
                             <div class="stat-label">Inglês</div>
                         </div>
                         <div class="stat-item">
+                            <div class="stat-logo"><img src="images/impacta-badge.png" alt="Faculdade Impacta"></div>
                             <div class="stat-value">2025</div>
                             <div class="stat-label">Formado</div>
                         </div>
                         <div class="stat-item">
+                            <div class="stat-logo"><img src="images/univesp-badge.png" alt="Univesp"></div>
                             <div class="stat-value">4º</div>
                             <div class="stat-label">Eng. Comp.</div>
                         </div>
                     </div>
+                    <a href="Curriculo_Marcelo_Ponciano.pdf" class="download-cv" download>↓ Baixar Currículo (PDF)</a>
                 </div>
             </div>
         </header>
@@ -662,6 +819,43 @@
             </div>
         </section>
 
+        <!-- Education Section -->
+        <section class="education-section">
+            <h2 class="section-title">Formação Acadêmica</h2>
+            <div class="education-grid">
+                <div class="education-item">
+                    <div class="education-logo"><img src="images/impacta-badge.png" alt="Faculdade Impacta"></div>
+                    <div class="education-content">
+                        <div class="education-header">
+                            <h3 class="education-title">Bacharelado em Ciência da Computação</h3>
+                            <div class="education-period">Concluído em 2025</div>
+                        </div>
+                        <p class="education-institution">Faculdade Impacta</p>
+                    </div>
+                </div>
+                <div class="education-item in-progress">
+                    <div class="education-logo"><img src="images/univesp-badge.png" alt="Univesp"></div>
+                    <div class="education-content">
+                        <div class="education-header">
+                            <h3 class="education-title">Engenharia da Computação</h3>
+                            <div class="education-period">Em andamento — 4º semestre</div>
+                        </div>
+                        <p class="education-institution">Univesp</p>
+                    </div>
+                </div>
+                <div class="education-item">
+                    <div class="education-logo"><img src="images/cambridge-badge.png" alt="University of Cambridge"></div>
+                    <div class="education-content">
+                        <div class="education-header">
+                            <h3 class="education-title">Inglês — Nível C1</h3>
+                            <div class="education-period">Certificação Internacional</div>
+                        </div>
+                        <p class="education-institution">University of Cambridge</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- Skills Section -->
         <section class="skills-section">
             <h2 class="section-title">Competências Técnicas</h2>
@@ -710,6 +904,24 @@
                     desenvolvimento de scripts Python para testes e automações, criação de dashboards e automatização de
                     planilhas,
                     além de participação em discussões técnicas com equipe multidisciplinar.
+                </p>
+            </div>
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div>
+                        <h3 class="experience-title">Técnico de Informática</h3>
+                        <p class="experience-company">PROATI — Projeto de Apoio à Tecnologia da Informação</p>
+                    </div>
+                    <div class="experience-period">[Mês/Ano – Mês/Ano]</div>
+                </div>
+                <p class="experience-description">
+                    Responsável único pela espinha dorsal tecnológica de toda a unidade escolar: mantive dezenas de
+                    computadores, redes e projetores operando com uma taxa de disponibilidade digna de datacenter,
+                    neutralizando incontáveis crises de TI antes mesmo que alguém percebesse o problema.
+                    Diagnosticava e resolvia falhas de hardware e software com precisão cirúrgica, treinava
+                    professores e alunos para tirar o máximo proveito de cada equipamento, e garantia — sozinho —
+                    que nenhuma aula fosse interrompida por um cabo solto ou um Windows emperrado. Um verdadeiro
+                    pilar invisível por trás do funcionamento pedagógico da escola.
                 </p>
             </div>
         </section>
